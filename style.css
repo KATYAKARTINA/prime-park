@@ -1,0 +1,627 @@
+:root {
+  color-scheme: dark;
+  --paper: #080807;
+  --viewer: #050504;
+  --ink: #f1f0eb;
+  --soft: #8b8a85;
+  --rule: rgba(241, 240, 235, .2);
+  --focus: rgba(241, 240, 235, .8);
+  color: var(--ink);
+  background: var(--paper);
+  font: 400 100%/1.25 Arial, Helvetica, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+* { box-sizing: border-box }
+body, h1, p { margin: 0 }
+body { font-size: .875rem }
+button {
+  background: transparent;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+img { display: block }
+svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+[hidden] { display: none !important }
+.sr, .icons { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px }
+.gallery {
+  --height: 100vh;
+  --height: 100dvh;
+  --center: calc(var(--height) * .8);
+  --side: calc((100vw - var(--center)) / 2);
+  --pad: clamp(1.3rem, calc(var(--side) * .16), 6.25rem);
+  --width: min(calc(var(--side) - 2 * var(--pad)), 19rem, calc(var(--height) * .33));
+  --vpad: clamp(1rem, 5.2vh, 4rem);
+  --gap: clamp(.55rem, 1.65vh, 1.25rem);
+  display: grid;
+  height: var(--height);
+  min-height: 34rem;
+  grid-template-columns: 1fr var(--center) 1fr;
+  grid-template-rows: var(--vpad) 3rem 1fr 3rem var(--vpad);
+  align-items: center;
+  justify-items: center;
+  isolation: isolate;
+}
+.brand, .controls, .angles, .paging { width: var(--width) }
+.brand {
+  grid-area: 2 / 1;
+  align-self: start;
+}
+h1 {
+  font: 400 clamp(1.5rem, 2.5vw, 2.5rem)/1 "Times New Roman", Times, serif;
+  letter-spacing: -.06em;
+  margin-left: -.035em;
+  white-space: nowrap;
+  width: max-content;
+}
+.modes button, .day-label, #rooms button, .empty-room p, .count {
+  text-transform: uppercase;
+  font-weight: 400;
+  font-size: .6875rem;
+  letter-spacing: .06em;
+}
+.sidebar {
+  grid-area: 3 / 1 / 5 / 2;
+  width: var(--width);
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-top: clamp(1.25rem, 4.1vh, 3.5rem);
+}
+.room-nav { display: flex; align-items: center; min-width: 0 }
+#rooms {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+#rooms button {
+  flex: none;
+  color: var(--soft);
+  white-space: nowrap;
+  position: relative;
+  text-align: left;
+  height: clamp(2.15rem, 5.2vh, 3.15rem);
+  transition: color .22s;
+}
+#rooms button::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(50% + .72rem);
+  height: 1px;
+  background: currentColor;
+  transform-origin: left;
+  transform: scaleX(0);
+  transition: transform .24s;
+}
+#rooms button[aria-selected=true] { color: var(--ink) }
+#rooms button[aria-selected=true]::after { transform: scaleX(1) }
+.scroll-tabs { flex: 0 0 36px; height: 100%; display: grid; place-items: center }
+.scroll-tabs svg { width: 1rem; height: 1rem }
+.scroll-tabs:disabled { opacity: .24; cursor: default }
+.empty :is(.controls,.angles,.paging,.full) { visibility: hidden; pointer-events: none }
+.empty-room { text-align: center; padding-inline: 1rem }
+.empty-room h2 {
+  font: 400 clamp(1.3rem, 5.2cqw, 2rem)/1.12 "Times New Roman", Times, serif;
+  letter-spacing: -.035em;
+  margin: 0;
+}
+.empty-room p {
+  color: var(--soft);
+  margin-top: .95rem;
+  font-size: .625rem;
+  letter-spacing: .08em;
+}
+.canvas:focus-visible { outline-offset: -3px }
+.controls { grid-area: 3 / 1; position: relative }
+.day-only .modes { visibility: hidden }
+.variants [data-mode]:not([data-mode=compare]) svg { display: none }
+.modes:has(#switchPair:not([hidden])) button { height: clamp(2.7rem, 5.75vh, 3.9rem) }
+.day-label {
+  position: absolute;
+  inset: auto 0 0;
+  height: clamp(3.35rem, 7.65vh, 5.15rem);
+  display: flex;
+  align-items: center;
+  gap: clamp(.75rem, 1vw, 1.15rem);
+  color: var(--soft);
+}
+.day-label svg { width: 1.1rem; height: 1.1rem }
+.modes { display: grid; border-top: 1px solid var(--rule) }
+.modes button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: clamp(3.35rem, 7.65vh, 5.15rem);
+  gap: clamp(.75rem, 1vw, 1.15rem);
+  color: var(--soft);
+  border-bottom: 1px solid var(--rule);
+  transition: color .18s;
+}
+.modes button svg { width: 1.1rem; height: 1.1rem }
+.modes button::after {
+  content: "";
+  margin-left: auto;
+  margin-right: 2px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0;
+  transform: scale(.2);
+  transition: opacity .2s, transform .2s;
+}
+.modes button[aria-pressed=true] { color: var(--ink) }
+.modes button[aria-pressed=true]::after { opacity: 1; transform: scale(1) }
+.full {
+  grid-area: 2 / 3;
+  display: grid;
+  place-items: center;
+  justify-self: end;
+  width: 44px;
+  height: 44px;
+  margin-right: calc((var(--side) - var(--width)) / 2 - 11px);
+}
+.full svg, .paging svg { transition: transform .22s }
+.angles { grid-area: 3 / 3 }
+@media (min-width: 961px) and (aspect-ratio > 13/10) and (min-height: 561px) {
+  .gallery.eight-views {
+    --rail-width: min(var(--width), (var(--height) - 2 * var(--vpad) - 8.5rem) * .375);
+  }
+  .eight-views .angles, .eight-views .paging { width: var(--rail-width) }
+  .eight-views .full { margin-right: calc((var(--side) - var(--rail-width)) / 2 - 11px) }
+}
+.count {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .08em;
+  font-size: .625rem;
+  color: var(--soft);
+}
+#current { color: var(--ink) }
+.slash { margin: 0 .58em; color: var(--soft) }
+.thumbs {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--gap);
+}
+.thumb {
+  position: relative;
+  display: grid;
+  align-items: center;
+  background: transparent;
+  aspect-ratio: 1600 / 2100;
+}
+.thumb img { width: 100%; height: auto; pointer-events: none }
+.two-views .thumbs {
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  width: min(100%, 28vh);
+  margin-inline: auto;
+}
+.two-views .thumb { aspect-ratio: 4/5; min-width: 0 }
+.two-views .thumb img { position: absolute; inset: 0; height: 100%; object-fit: contain }
+@media (aspect-ratio < 17/20), (width < 500px) {
+  .two-views .thumbs { width: min(100%, 17vh, 10.5rem) }
+}
+.thumb::after {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  border: 1px solid;
+  opacity: 0;
+  transition: opacity .18s;
+}
+.thumb[aria-current]::after { opacity: 1 }
+.paging {
+  display: flex;
+  grid-area: 4 / 3;
+  align-items: center;
+  justify-content: space-between;
+  font-size: .9375rem;
+  text-align: center;
+  line-height: 1.3;
+}
+.paging button {
+  width: 44px; height: 44px;
+  display: grid; place-items: center; flex: none;
+}
+#next { margin-right: -14px }
+#prev { margin-left: -14px }
+@media (hover: hover) {
+  .modes button:hover, #rooms button:hover { color: var(--ink) }
+  .thumb:not([aria-current]):hover::after { opacity: .43 }
+  .full:hover svg { transform: scale(1.13) }
+  #next:hover svg { transform: translateX(3px) }
+  #prev:hover svg { transform: translateX(-3px) }
+}
+
+/* Both originals share the same frame. Only the upper layer is clipped. */
+.canvas {
+  grid-area: 1 / 2 / -1 / 3;
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  container-type: size;
+  overflow: hidden;
+}
+.stage {
+  --pos: 50%;
+  position: relative;
+  width: min(100cqw, calc(100cqh * var(--aspect)));
+  aspect-ratio: var(--aspect);
+  background: #11110f;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  overflow: hidden;
+  isolation: isolate;
+}
+.pair, .pair img, .slider { position: absolute; inset: 0; width: 100%; height: 100% }
+.pair img { object-fit: contain; pointer-events: none; -webkit-user-drag: none; background: var(--paper) }
+.pair .day { clip-path: inset(0 calc(100% - var(--pos)) 0 0) }
+.slider { cursor: ew-resize; touch-action: pan-y pinch-zoom }
+.slider:focus-visible { outline: 2px solid white; outline-offset: -4px }
+.divider {
+  position: absolute;
+  inset: 0 auto 0 var(--pos);
+  transform: translateX(-50%);
+  width: 1px;
+  background: var(--ink);
+  box-shadow: 0 0 5px #1e1b1824;
+  pointer-events: none;
+}
+.handle {
+  display: grid; place-items: center;
+  position: absolute;
+  top: 50%; left: 50%;
+  width: clamp(2.625rem, 5.1vh, 3.125rem);
+  aspect-ratio: 1;
+  transform: translate(-50%,-50%);
+  border-radius: 50%;
+  background: var(--ink);
+  box-shadow: 0 2px 14px #20150829;
+  color: var(--paper);
+  transition: scale .18s, background .18s;
+  transform-origin: 0 0;
+}
+.handle svg { width: 55%; height: 55%; stroke-width: 1.5 }
+.dragging .handle { scale: .92; background: white }
+.single .divider, .pending .divider { display: none }
+.loading {
+  position: absolute;
+  bottom: 1.5rem;
+  left: calc(50% - .8rem);
+  width: 1.6rem; height: 1.6rem;
+  border: 2px solid #fff6;
+  border-top-color: white;
+  border-radius: 50%;
+  animation: rotate .85s linear infinite;
+  pointer-events: none;
+}
+@keyframes rotate { to { transform: rotate(360deg) } }
+.error {
+  position: absolute;
+  bottom: 1.1rem;
+  padding: 1rem 1.25rem;
+  color: var(--ink);
+  background: var(--paper);
+  text-align: center;
+}
+.error button { margin-left: .7rem; text-decoration: underline; text-underline-offset: .25em }
+
+@media (max-aspect-ratio: 3/2), (max-width: 1160px) {
+  .gallery { --pad: clamp(1.15rem, 3.15vw, 3.6rem) }
+  .paging button { width: 36px }
+}
+
+/* Keep the room strip clear of the slider on touch screens. */
+@media (max-aspect-ratio: 13/10), (max-width: 960px), (max-height: 560px) {
+  .gallery { --tabs-height: 44px; position: relative; padding-top: var(--tabs-height) }
+  .sidebar { display: contents }
+  .room-nav {
+    position: absolute;
+    inset: 0 0 auto;
+    margin-inline: clamp(.5rem, 2vw, 2rem);
+    height: var(--tabs-height);
+    z-index: 1;
+  }
+  #rooms {
+    height: 100%;
+    flex-direction: row;
+    align-items: center;
+    justify-content: safe center;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    gap: clamp(1.25rem, 3.1vw, 2.4rem);
+    mask-image: linear-gradient(to right, transparent, black var(--fade-left,0px),
+                 black calc(100% - var(--fade-right,0px)), transparent);
+  }
+  .room-nav:has(#earlier:enabled:not([hidden])) #rooms { --fade-left: 18px }
+  .room-nav:has(#later:enabled:not([hidden])) #rooms { --fade-right: 18px }
+  #rooms::-webkit-scrollbar { display: none }
+  #rooms button { height: 100%; font-size: .625rem; letter-spacing: .065em }
+  #rooms button:focus-visible { outline-offset: -1px }
+}
+
+/* Two horizontal control strips on portrait screens and narrow windows. */
+@media (aspect-ratio < 17/20), (width < 500px) {
+  .gallery {
+    --pad: clamp(1rem, 5vw, 3rem);
+    --width: min(100% - 2 * var(--pad), 42rem);
+    --head: clamp(2.75rem, 6.5vh, 4.5rem);
+    --foot: clamp(3.125rem, 7.6vh, 5.3rem);
+    --mode: clamp(3rem, 7.8vh, 5.2rem);
+    --gap: clamp(.55rem, 2.45vw, 1rem);
+    grid-template-columns: 1fr;
+    grid-template-rows: var(--head) var(--tabs-height) minmax(0, 1fr) var(--mode) auto var(--foot);
+    min-height: min(39rem, 158vw);
+    padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+  }
+  .brand {
+    grid-area: 1 / 1;
+    display: flex;
+    align-items: baseline;
+    align-self: center;
+    justify-self: start;
+    width: auto;
+    margin-left: var(--pad);
+    gap: clamp(.9rem, 4vw, 1.8rem);
+  }
+  h1 { font-size: clamp(1.1875rem, 5.1vw, 1.6875rem) }
+  .room-nav { position: static; grid-area: 2 / 1; width: calc(100% - 1rem); margin: 0 }
+  .full { grid-area: 1 / 1; margin-right: calc(var(--pad) - 10px) }
+  .full svg { width: 1.28rem; height: 1.28rem }
+  .controls { grid-area: 4 / 1; width: var(--width); height: 100% }
+  .modes {
+    display: flex;
+    margin-inline: auto;
+    align-items: center;
+    justify-content: space-between;
+    width: min(100%, 26rem);
+    border: 0;
+    height: 100%;
+  }
+  .modes button {
+    height: 100%;
+    border: 0;
+    gap: clamp(.3rem, 1.8vw, .65rem);
+  }
+  .modes button::after {
+    position: absolute;
+    inset: auto 0 14%;
+    width: 100%;
+    height: 1px;
+    border-radius: 0;
+  }
+  .modes button svg { width: 1rem; height: 1rem }
+  .day-label { height: 100%; justify-content: center; gap: .45rem }
+  .canvas { grid-area: 3 / 1 }
+  .angles { grid-area: 5 / 1; width: var(--width); padding-block: .45rem .36rem }
+  .thumbs { grid-template-columns: repeat(6,minmax(0,1fr)) }
+  .eight-views .thumbs { grid-template-columns: repeat(8,minmax(0,1fr)) }
+  .eight-views .thumb::before { content: ""; position: absolute; inset: -4px }
+  .angles { max-width: 57vh }
+  .thumb::after { inset: -4px }
+  .paging { grid-area: 6 / 1; width: var(--width); font-size: .9375rem }
+  .handle { width: 2.5rem }
+}
+@media (min-width: 500px) and (max-height: 560px) and (aspect-ratio > 8/5) {
+  .gallery {
+    --vpad: 2.3vh;
+    --pad: 2.7vw;
+    --center: calc((var(--height) - var(--tabs-height)) * .8);
+    --width: min(var(--side) - 2 * var(--pad), (var(--height) - var(--tabs-height)) * .35);
+    --gap: .55rem;
+    min-height: 19.5rem;
+    grid-template-rows: var(--vpad) 2.5rem 1fr 2.5rem var(--vpad);
+  }
+  .brand { width: var(--width) }
+  h1 { font-size: clamp(1.125rem, 2.5vw, 1.375rem) }
+  .controls { padding: 0 }
+  .modes button { height: clamp(2.6rem, 11.6vh, 3.45rem); gap: .5rem; font-size: .625rem }
+  .slash { margin-inline: .25rem }
+  .thumb::after { inset: -3px }
+  .paging { grid-area: 4 / 1; font-size: .8125rem }
+  .paging button { width: 34px }
+  .full { grid-area: 2 / 3 }
+  .angles { grid-area: 3 / 3 / 5 }
+  .eight-views .angles {
+    max-width: calc((var(--height) - var(--tabs-height) - 2 * var(--vpad) - 3.75rem) * .375);
+  }
+  .day-label { height: 100%; justify-content: center }
+  .handle { width: 2.5rem }
+}
+
+@media (aspect-ratio > 13/10) and (min-height: 561px) and (max-width: 1100px) {
+  .gallery { --pad: 2.3vw }
+  .slash { margin-inline: .33rem }
+  .modes button { gap: .6rem }
+}
+
+/* Near-square screens place the controls together beside the photograph. */
+@media (min-width: 500px) and (min-aspect-ratio: 17/20) and (max-aspect-ratio: 13/10),
+       (min-width: 500px) and (max-height: 560px) and (min-aspect-ratio: 13/10) and (max-aspect-ratio: 8/5),
+       (min-width: 500px) and (max-width: 960px) and (min-height: 561px) and (aspect-ratio > 13/10) {
+  .gallery {
+    --rail: clamp(13.5rem, 34vw, 29rem);
+    --width: min(calc(var(--rail) * .8), 37vh);
+    --gap: clamp(.55rem, 1.5vh, 1rem);
+    --pad: calc((var(--rail) - var(--width)) / 2);
+    grid-template-columns: 1fr var(--rail);
+    grid-template-rows: 1fr auto 1fr auto 1fr auto 1fr auto 1fr;
+    min-height: 26.25rem;
+  }
+  .canvas { grid-area: 1 / 1 / -1 / 2 }
+  .brand { grid-area: 2 / 2; width: var(--width); align-self: center }
+  h1 { font-size: clamp(1.25rem, 3vw, 2rem) }
+  .full { grid-area: 2 / 2; justify-self: end; width: 44px; margin-right: calc(var(--pad) - 10px); justify-content: center }
+  .controls { grid-area: 4 / 2; padding-bottom: 0 }
+  .modes button { height: clamp(2.6rem, 6.6vh, 4.6rem) }
+  .angles { grid-area: 6 / 2 }
+  .thumbs { grid-template-columns: repeat(3,minmax(0,1fr)) }
+  .eight-views .thumbs { grid-template-columns: repeat(4,minmax(0,1fr)) }
+  .day-label { height: 100%; justify-content: center }
+  .thumb::after { inset: -4px }
+  .paging { grid-area: 8 / 2; font-size: .875rem }
+  .paging button { width: 38px }
+}
+@media (min-width: 500px) and (min-aspect-ratio: 17/20) and (max-aspect-ratio: 8/5) and (max-height: 560px) {
+  .gallery { --width: min(calc(var(--rail) * .82), 35vh); min-height: 24rem }
+  h1 { font-size: 1.125rem }
+  .modes button { height: 2.3rem }
+  .paging button { width: 32px }
+}
+
+@media (min-width: 500px) and (max-height: 370px) and (min-aspect-ratio: 8/5) {
+  .modes button { gap: .38rem; font-size: .625rem }
+  .modes button::after { display: none }
+  .modes button[aria-pressed=true] { border-color: var(--ink) }
+}
+/* A longer sequence keeps the original framing, even in the preview strip. */
+.many-views .angles { min-width: 0; min-height: 0 }
+.many-views .thumbs {
+  gap: clamp(.55rem,1.3vh,.9rem);
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  align-items: center;
+  padding: 5px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+.many-views .thumbs::-webkit-scrollbar { display: none }
+.many-views.eight-views .thumbs { grid-template-columns: repeat(2,minmax(0,1fr)) }
+.many-views .thumb {
+  min-width: 0;
+  width: 100%;
+  aspect-ratio: 4/5;
+  grid-template-columns: minmax(0,1fr);
+  grid-template-rows: minmax(0,1fr);
+}
+.many-views .thumb.landscape { aspect-ratio: 5/4 }
+.many-views .thumb img { height: 100%; object-fit: contain }
+.many-views .thumb::after { inset: -4px }
+@media (min-width: 961px) and (aspect-ratio > 13/10) and (min-height: 561px) {
+  .gallery.many-views {
+    --center: min(calc(var(--height) * 1.25), 100vw - 2 * clamp(12.5rem,19vw,22rem));
+    --pad: clamp(1.35rem, calc(var(--side) * .12), 3.25rem);
+    --width: min(var(--side) - 2 * var(--pad), (var(--height) - 2 * var(--vpad) - 8.5rem) * .35, 18rem);
+  }
+  .many-views .thumbs { margin-inline: -5px; max-height: calc(var(--height) - 2 * var(--vpad) - 6rem) }
+  .many-views .angles:has(.thumb:nth-child(25)) {
+    max-width: calc((var(--height) - 2 * var(--vpad) - 8.5rem) * .27);
+  }
+}
+@media (min-width: 500px) and (min-aspect-ratio: 17/20) and (max-aspect-ratio: 13/10),
+       (min-width: 500px) and (max-height: 560px) and (min-aspect-ratio: 13/10) and (max-aspect-ratio: 8/5),
+       (min-width: 500px) and (max-width: 960px) and (min-height: 561px) and (aspect-ratio > 13/10) {
+  .many-views .thumbs {
+    grid-template-columns: repeat(5,minmax(0,1fr));
+    max-height: 39vh;
+    margin-inline: -5px;
+  }
+  @media (max-height: 560px), (max-width: 640px) {
+    .many-views .thumbs { grid-template-columns: repeat(3,minmax(0,1fr)) }
+  }
+  .many-views.eight-views .thumbs { grid-template-columns: repeat(4,minmax(0,1fr)) }
+}
+@media (min-width: 500px) and (max-height: 560px) and (aspect-ratio > 8/5) {
+  .gallery.eight-views {
+    --center: min(calc((var(--height) - var(--tabs-height)) * 1.25), 100vw - 2 * max(9.5rem, (var(--height) - var(--tabs-height)) * .35 + 2 * var(--pad)));
+  }
+  .many-views .thumbs {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    max-height: calc(var(--height) - var(--tabs-height) - 2 * var(--vpad) - 3rem);
+    margin-inline: -5px;
+  }
+  .many-views .variants button { letter-spacing: .025em; gap: .25rem }
+}
+@media (aspect-ratio < 17/20), (width < 500px) {
+  .many-views .angles { max-width: 100%; padding: 0 }
+  .many-views .thumbs {
+    display: flex;
+    gap: clamp(.65rem,2.7vw,1.05rem);
+    margin-inline: -5px;
+    overflow-y: hidden;
+  }
+  .many-views .thumb {
+    flex: none;
+    width: auto;
+    height: clamp(3.25rem,8.6vh,5.75rem);
+  }
+  .many-views .thumb img { position: absolute; inset: 0 }
+  .many-views .variants button { font-size: .625rem; letter-spacing: .035em }
+  .modes:has(#switchPair:not([hidden])) button { height: 100%; gap: .3rem; font-size: .625rem; letter-spacing: .035em }
+  @media (max-width: 375px) {
+    .modes:has(#switchPair:not([hidden])) [data-mode] svg { display: none }
+  }
+}
+/* The same layout also works in browsers without element fullscreen. */
+body.focus { overflow: hidden; background: var(--viewer) }
+.focus .gallery {
+  position: fixed;
+  inset: 0;
+  min-height: 0;
+  display: block;
+  background: var(--viewer);
+  padding: 0;
+  color: #fff;
+}
+.focus .brand, .focus .sidebar, .focus .controls, .focus .angles { display: none }
+.focus .full, .focus .paging button {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  justify-content: center;
+  width: 46px; height: 46px;
+  margin: 0;
+  padding: 0;
+  background: rgba(5, 5, 4, .58);
+  color: white;
+  border-radius: 50%;
+  z-index: 2;
+}
+.focus .full { top: max(1.1rem, env(safe-area-inset-top)); right: max(1.1rem, env(safe-area-inset-right)) }
+.focus .paging {
+  position: absolute;
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  left: 50%;
+  width: min(100% - 2rem, 23rem);
+  transform: translateX(-50%);
+  gap: .65rem;
+  justify-content: center;
+  pointer-events: none;
+}
+.focus .paging .count { display: none }
+.focus .paging button { position: static; pointer-events: auto }
+.focus .slider:focus-visible { outline: none }
+.focus.dragging .paging, .focus.dragging .full { visibility: hidden }
+@media (min-aspect-ratio: 1/1) {
+  .focus .paging { inset: 50% auto auto 50%; width: calc(100vw - 3rem); justify-content: space-between; transform: translate(-50%,-50%) }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important }
+}
+
+/* Keep the original framing for single views and the matched framing for the slider. */
+.single .pair .aligned { display: none }

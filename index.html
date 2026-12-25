@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#080807">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <title>Prime Park · Кухня-гостиная</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css?v=11">
+  <script defer src="catalog.js?v=16"></script>
+  <script defer src="order.js?v=16"></script>
+  <script defer src="gallery.js?v=16"></script>
+</head>
+<body>
+  <svg aria-hidden="true" class="icons" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="sun" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="4.25"/>
+      <path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.58 4.58 6.7 6.7m10.6 10.6 2.12 2.12m-14.84 0L6.7 17.3M17.3 6.7l2.12-2.12"/>
+    </symbol>
+    <symbol id="moon" viewBox="0 0 24 24">
+      <path d="M20.9 14.13A9.1 9.1 0 0 1 9.87 3.1a9.1 9.1 0 1 0 11.03 11.03Z"/>
+    </symbol>
+    <symbol id="sunset" viewBox="0 0 24 24">
+      <path d="M2 16h20M6 20h12M6.5 16a5.5 5.5 0 0 1 11 0M12 3v4M3 7l2.5 2.5M21 7l-2.5 2.5"/>
+    </symbol>
+    <symbol id="split" viewBox="0 0 24 24">
+      <path d="M12 1.5v21M8.8 4H3v16h5.8M15.2 4H21v16h-5.8"/>
+    </symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14m0-14L5 19"/></symbol>
+    <symbol id="left" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+    <symbol id="right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  </svg>
+
+  <main class="gallery" id="gallery">
+    <header class="brand">
+      <h1 id="projectName" lang="en">Prime Park</h1>
+    </header>
+
+    <div class="sidebar">
+      <nav class="room-nav" aria-label="Помещения">
+        <button class="scroll-tabs" id="earlier" aria-label="Показать предыдущие вкладки" hidden>
+          <svg aria-hidden="true"><use href="#left"/></svg>
+        </button>
+        <div id="rooms" role="tablist" aria-label="Помещения"></div>
+        <button class="scroll-tabs" id="later" aria-label="Показать следующие вкладки" hidden>
+          <svg aria-hidden="true"><use href="#right"/></svg>
+        </button>
+      </nav>
+
+      <section class="controls" aria-label="Варианты ракурса">
+        <div class="modes" id="modes" role="group" aria-label="Режим просмотра">
+          <button data-mode="day" aria-pressed="false">
+            <svg aria-hidden="true"><use href="#sun"/></svg><span>День</span>
+          </button>
+          <button data-mode="compare" aria-pressed="true">
+            <svg aria-hidden="true"><use href="#split"/></svg>Сравнить
+          </button>
+          <button data-mode="evening" aria-pressed="false">
+            <svg aria-hidden="true"><use href="#moon"/></svg><span>Вечер</span>
+          </button>
+          <button id="switchPair" hidden>
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 8h18l-4-4M21 16H3l4 4"/></svg><span></span>
+          </button>
+        </div>
+        <span class="day-label" id="dayLabel" hidden><svg aria-hidden="true"><use href="#sun"/></svg><span>День</span></span>
+      </section>
+    </div>
+
+    <div class="canvas" id="canvas" role="tabpanel">
+      <div class="empty-room" id="emptyRoom" hidden>
+        <h2 id="roomName"></h2>
+        <p>Визуализации готовятся</p>
+      </div>
+      <div class="stage" id="stage" style="--aspect: 2000 / 1600">
+        <div class="pair" id="pair">
+          <img alt="" class="preview" src="assets/kitchen-living/04-thumb.webp" draggable="false">
+        </div>
+        <div id="slider" class="slider" role="slider" aria-label="Доля дневного света" aria-valuemin="0"
+          aria-valuemax="100" aria-valuenow="50" aria-orientation="horizontal" tabindex="0">
+          <div class="divider" aria-hidden="true">
+            <span class="handle">
+              <svg viewBox="0 0 28 24"><path d="M10 6 4 12l6 6m8-12 6 6-6 6"/></svg>
+            </span>
+          </div>
+        </div>
+        <div id="loading" class="loading" hidden aria-hidden="true"></div>
+      </div>
+      <div class="error" role="alert" id="error" hidden>
+        <span>Не удалось загрузить ракурс</span>
+        <button id="retry">Повторить</button>
+      </div>
+    </div>
+
+    <button class="full" id="full" aria-label="На весь экран" aria-keyshortcuts="F" title="На весь экран">
+      <svg aria-hidden="true"><use href="#expand"/></svg>
+    </button>
+
+    <nav class="angles" aria-label="Ракурсы">
+      <div class="thumbs" id="thumbs"></div>
+    </nav>
+
+    <div class="paging">
+      <button id="prev" aria-label="Предыдущий ракурс">
+        <svg aria-hidden="true"><use href="#left"/></svg>
+      </button>
+      <span class="count" aria-live="polite" aria-atomic="true">
+        <span id="current">01</span><span class="slash">/</span><span id="total">18</span>
+        <span id="caption" class="sr"></span>
+      </span>
+      <button id="next" aria-label="Следующий ракурс">
+        <svg aria-hidden="true"><use href="#right"/></svg>
+      </button>
+    </div>
+    <span class="sr" id="status" role="status"></span>
+  </main>
+  <noscript>Для сравнения освещения включите JavaScript в браузере.</noscript>
+</body>
+</html>
