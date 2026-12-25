@@ -156,6 +156,11 @@ const rooms = [
       {"id":"14","ext":"webp","name":"Изголовье и прикроватный свет","w":3200,"h":4000,"sunset":true},
       ["День","Закат"]
     ),
+    ...paired(
+      {"id":"19","ext":"jpg","name":"Изголовье и прикроватный столик","w":1229,"h":1536,"compareKey":"headboard-closeup"},
+      {"id":"20","ext":"webp","name":"Изголовье и прикроватный столик","w":1122,"h":1402,"sunset":true},
+      ["День","Закат"]
+    ),
     ...withSunset({"id":"15","ext":"webp","name":"Стеллаж и дверь","w":3200,"h":4000,"compareKey":"shelves-sun"}, "17", "shelves", {other:{"id":"16","ext":"webp","name":"Стеллаж и дверь","w":3200,"h":4000,"lightLabel":"Солнце"},labels:["День","Солнце"],label:"Солнце"}),
     ...paired(
       {"id":"03","ext":"jpg","name":"Кровать у окна","w":2000,"h":1600,"compareKey":"bed"},
